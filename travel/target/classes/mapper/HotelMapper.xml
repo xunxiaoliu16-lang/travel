@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mty.travel.mapper.HotelMapper" >
+
+    <resultMap id="BaseResultMap" type="com.mty.travel.entity.Hotel">
+        <id column="id" jdbcType="INTEGER" property="id" />
+        <result column="image" jdbcType="VARCHAR" property="image" />
+        <result column="type" jdbcType="VARCHAR" property="type" />
+        <result column="theme" jdbcType="VARCHAR" property="theme" />
+        <result column="name" jdbcType="VARCHAR" property="name" />
+        <result column="money" jdbcType="VARCHAR" property="money" />
+        <result column="intro" jdbcType="VARCHAR" property="intro" />
+        <result column="score" jdbcType="VARCHAR" property="score" />
+        <result column="detail" jdbcType="VARCHAR" property="detail" />
+        <result column="address" jdbcType="VARCHAR" property="address" />
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,
+        image,
+        type,
+        theme,
+        name,
+        money,
+        intro,
+        score,
+        detail,
+        address,
+        create_time
+    </sql>
+
+
+    <!--根据ID查询-->
+    <select id="queryById" resultMap="BaseResultMap" >
+        select
+        <include refid="Base_Column_List" />
+        from hotel where id=#{id}
+    </select>
+
+
+    <select id="queryAllByLimit" resultMap="BaseResultMap" parameterType="map">
+        select
+        <include refid="Base_Column_List"/>
+        from hotel
+        <where>
+            <if test="id != null and id != '' ">
+                and id = #{id}
+            </if>
+            <if test="image != null and image != '' ">
+                and image = #{image}
+            </if>
+            <if test="type != null and type != '' ">
+                and type = #{type}
+            </if>
+            <if test="theme != null and theme != '' ">
+                and theme = #{theme}
+            </if>
+            <if test="name != null and name != '' ">
+                and name like concat('%',#{name},'%')
+            </if>
+            <if test="money != null and money != '' ">
+                and money = #{money}
+            </if>
+            <if test="intro != null and intro != '' ">
+                and intro = #{intro}
+            </if>
+            <if test="score != null and score != '' ">
+                and score = #{score}
+            </if>
+            <if test="detail != null and detail != '' ">
+                and detail = #{detail}
+            </if>
+            <if test="address != null and address != '' ">
+                and address = #{address}
+            </if>
+            <if test="createTime != null and createTime != '' ">
+                and create_time = #{createTime}
+            </if>
+        </where>
+        order by create_time desc
+    </select>
+
+
+    <select id="queryCondition" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from hotel
+        <where>
+            <if test="id != null and id != '' ">
+                and id = #{id}
+            </if>
+            <if test="image != null and image != '' ">
+                and image = #{image}
+            </if>
+            <if test="type != null and type != '' ">
+                and type = #{type}
+            </if>
+            <if test="theme != null and theme != '' ">
+                and theme = #{theme}
+            </if>
+            <if test="name != null and name != '' ">
+                and name = #{name}
+            </if>
+            <if test="money != null and money != '' ">
+                and money = #{money}
+            </if>
+            <if test="intro != null and intro != '' ">
+                and intro = #{intro}
+            </if>
+            <if test="score != null and score != '' ">
+                and score = #{score}
+            </if>
+            <if test="detail != null and detail != '' ">
+                and detail = #{detail}
+            </if>
+            <if test="address != null and address != '' ">
+                and address = #{address}
+            </if>
+            <if test="createTime != null and createTime != '' ">
+                and create_time = #{createTime}
+            </if>
+        </where>
+        order by create_time desc
+    </select>
+
+
+    <!--添加-->
+    <insert id="insert" parameterType="com.mty.travel.entity.Hotel" keyProperty="id" useGeneratedKeys="true">
+        insert into hotel (
+            image,
+            type,
+            theme,
+            name,
+            money,
+            intro,
+            score,
+            detail,
+            address,
+            create_time
+        )values(
+            #{image},
+            #{type},
+            #{theme},
+            #{name},
+            #{money},
+            #{intro},
+            #{score},
+            #{detail},
+            #{address},
+            #{createTime}
+        )
+    </insert>
+
+
+    <!--修改-->
+    <update id="update" parameterType="com.mty.travel.entity.Hotel">
+        update hotel
+        <set>
+            <if test="image != null and image != '' ">
+                image = #{image},
+            </if>
+            <if test="type != null and type != '' ">
+                type = #{type},
+            </if>
+            <if test="theme != null">
+                theme = #{theme},
+            </if>
+            <if test="name != null and name != '' ">
+                name = #{name},
+            </if>
+            <if test="money != null and money != '' ">
+                money = #{money},
+            </if>
+            <if test="intro != null and intro != '' ">
+                intro = #{intro},
+            </if>
+            <if test="score != null and score != '' ">
+                score = #{score},
+            </if>
+            <if test="detail != null and detail != '' ">
+                detail = #{detail},
+            </if>
+            <if test="address != null and address != '' ">
+                address = #{address},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+
+    <!--根据id删除-->
+    <delete id="deleteById" >
+        delete from hotel where id=#{id}
+    </delete>
+
+
+</mapper>

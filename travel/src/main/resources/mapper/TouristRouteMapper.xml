@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mty.travel.mapper.TouristRouteMapper" >
+
+    <resultMap id="BaseResultMap" type="com.mty.travel.entity.TouristRoute">
+        <id column="id" jdbcType="INTEGER" property="id" />
+        <result column="image" jdbcType="VARCHAR" property="image" />
+        <result column="origin" jdbcType="VARCHAR" property="origin" />
+        <result column="pathway" jdbcType="VARCHAR" property="pathway" />
+        <result column="destination" jdbcType="VARCHAR" property="destination" />
+        <result column="type" jdbcType="VARCHAR" property="type" />
+        <result column="money" jdbcType="VARCHAR" property="money" />
+        <result column="content" jdbcType="VARCHAR" property="content" />
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,
+        image,
+        origin,
+        pathway,
+        destination,
+        type,
+        money,
+        content,
+        create_time
+    </sql>
+
+
+    <!--根据ID查询-->
+    <select id="queryById" resultMap="BaseResultMap" >
+        select
+        <include refid="Base_Column_List" />
+        from tourist_route where id=#{id}
+    </select>
+
+
+    <select id="queryAllByLimit" resultMap="BaseResultMap" parameterType="map">
+        select
+        <include refid="Base_Column_List"/>
+        from tourist_route
+        <where>
+            <if test="id != null and id != '' ">
+                and id = #{id}
+            </if>
+            <if test="image != null and image != '' ">
+                and image = #{image}
+            </if>
+            <if test="origin != null and origin != '' ">
+                and origin like concat('%',#{origin},'%')
+            </if>
+            <if test="pathway != null and pathway != '' ">
+                and pathway = #{pathway}
+            </if>
+            <if test="destination != null and destination != '' ">
+                and destination = #{destination}
+            </if>
+            <if test="type != null and type != '' ">
+                and type = #{type}
+            </if>
+            <if test="money != null and money != '' ">
+                and money = #{money}
+            </if>
+            <if test="content != null and content != '' ">
+                and content = #{content}
+            </if>
+            <if test="createTime != null and createTime != '' ">
+                and create_time = #{createTime}
+            </if>
+        </where>
+        order by create_time desc
+    </select>
+
+
+    <select id="queryCondition" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from tourist_route
+        <where>
+            <if test="id != null and id != '' ">
+                and id = #{id}
+            </if>
+            <if test="image != null and image != '' ">
+                and image = #{image}
+            </if>
+            <if test="origin != null and origin != '' ">
+                and origin = #{origin}
+            </if>
+            <if test="pathway != null and pathway != '' ">
+                and pathway = #{pathway}
+            </if>
+            <if test="destination != null and destination != '' ">
+                and destination = #{destination}
+            </if>
+            <if test="type != null and type != '' ">
+                and type = #{type}
+            </if>
+            <if test="money != null and money != '' ">
+                and money = #{money}
+            </if>
+            <if test="content != null and content != '' ">
+                and content = #{content}
+            </if>
+            <if test="createTime != null and createTime != '' ">
+                and create_time = #{createTime}
+            </if>
+        </where>
+        order by create_time desc
+    </select>
+
+
+    <!--添加-->
+    <insert id="insert" parameterType="com.mty.travel.entity.TouristRoute" keyProperty="id" useGeneratedKeys="true">
+        insert into tourist_route (
+            image,
+            origin,
+            pathway,
+            destination,
+            type,
+            money,
+            content,
+            create_time
+        )values(
+            #{image},
+            #{origin},
+            #{pathway},
+            #{destination},
+            #{type},
+            #{money},
+            #{content},
+            #{createTime}
+        )
+    </insert>
+
+
+    <!--修改-->
+    <update id="update" parameterType="com.mty.travel.entity.TouristRoute">
+        update tourist_route
+        <set>
+            <if test="image != null and image != '' ">
+                image = #{image},
+            </if>
+            <if test="origin != null and origin != '' ">
+                origin = #{origin},
+            </if>
+            <if test="pathway != null and pathway != '' ">
+                pathway = #{pathway},
+            </if>
+            <if test="destination != null and destination != '' ">
+                destination = #{destination},
+            </if>
+            <if test="type != null and type != '' ">
+                type = #{type},
+            </if>
+            <if test="money != null and money != '' ">
+                money = #{money},
+            </if>
+            <if test="content != null and content != '' ">
+                content = #{content},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+
+    <!--根据id删除-->
+    <delete id="deleteById" >
+        delete from tourist_route where id=#{id}
+    </delete>
+
+
+</mapper>

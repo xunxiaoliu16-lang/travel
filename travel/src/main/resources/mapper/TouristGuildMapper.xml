@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mty.travel.mapper.TouristGuildMapper" >
+
+    <resultMap id="BaseResultMap" type="com.mty.travel.entity.TouristGuild">
+        <id column="id" jdbcType="INTEGER" property="id" />
+        <result column="image" jdbcType="VARCHAR" property="image" />
+        <result column="title" jdbcType="VARCHAR" property="title" />
+        <result column="content" jdbcType="VARCHAR" property="content" />
+        <result column="start_time" jdbcType="VARCHAR" property="startTime" />
+        <result column="days" jdbcType="VARCHAR" property="days" />
+        <result column="money" jdbcType="VARCHAR" property="money" />
+        <result column="type" jdbcType="VARCHAR" property="type" />
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,
+        image,
+        title,
+        content,
+        start_time,
+        days,
+        money,
+        type,
+        create_time
+    </sql>
+
+
+    <!--根据ID查询-->
+    <select id="queryById" resultMap="BaseResultMap" >
+        select
+        <include refid="Base_Column_List" />
+        from tourist_guild where id=#{id}
+    </select>
+
+
+    <select id="queryAllByLimit" resultMap="BaseResultMap" parameterType="map">
+        select
+        <include refid="Base_Column_List"/>
+        from tourist_guild
+        <where>
+            <if test="id != null and id != '' ">
+                and id = #{id}
+            </if>
+            <if test="image != null and image != '' ">
+                and image = #{image}
+            </if>
+            <if test="title != null and title != '' ">
+                and title like concat('%',#{title},'%')
+            </if>
+            <if test="content != null and content != '' ">
+                and content = #{content}
+            </if>
+            <if test="startTime != null and startTime != '' ">
+                and start_time = #{startTime}
+            </if>
+            <if test="days != null and days != '' ">
+                and days = #{days}
+            </if>
+            <if test="money != null and money != '' ">
+                and money = #{money}
+            </if>
+            <if test="type != null and type != '' ">
+                and type = #{type}
+            </if>
+            <if test="createTime != null and createTime != '' ">
+                and create_time = #{createTime}
+            </if>
+        </where>
+        order by create_time desc
+    </select>
+
+    <select id="queryAllByLimit2" resultType="com.mty.travel.entity.TouristGuild">
+        select
+        t.id,
+        t.image,
+        t.title,
+        t.content,
+        t.start_time startTime,
+        t.days,
+        t.money,
+        t.type,
+        t.create_time createTime,
+        (select count(1) from stars s where s.tid = t.id) num
+        from tourist_guild t
+        order by num desc
+    </select>
+
+
+    <select id="queryCondition" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from tourist_guild
+        <where>
+            <if test="id != null and id != '' ">
+                and id = #{id}
+            </if>
+            <if test="image != null and image != '' ">
+                and image = #{image}
+            </if>
+            <if test="title != null and title != '' ">
+                and title = #{title}
+            </if>
+            <if test="content != null and content != '' ">
+                and content = #{content}
+            </if>
+            <if test="startTime != null and startTime != '' ">
+                and start_time = #{startTime}
+            </if>
+            <if test="days != null and days != '' ">
+                and days = #{days}
+            </if>
+            <if test="money != null and money != '' ">
+                and money = #{money}
+            </if>
+            <if test="type != null and type != '' ">
+                and type = #{type}
+            </if>
+            <if test="createTime != null and createTime != '' ">
+                and create_time = #{createTime}
+            </if>
+        </where>
+        order by create_time desc
+    </select>
+
+
+    <!--添加-->
+    <insert id="insert" parameterType="com.mty.travel.entity.TouristGuild" keyProperty="id" useGeneratedKeys="true">
+        insert into tourist_guild (
+            image,
+            title,
+            content,
+            start_time,
+            days,
+            money,
+            type,
+            create_time
+        )values(
+            #{image},
+            #{title},
+            #{content},
+            #{startTime},
+            #{days},
+            #{money},
+            #{type},
+            #{createTime}
+        )
+    </insert>
+
+
+    <!--修改-->
+    <update id="update" parameterType="com.mty.travel.entity.TouristGuild">
+        update tourist_guild
+        <set>
+            <if test="image != null and image != '' ">
+                image = #{image},
+            </if>
+            <if test="title != null and title != '' ">
+                title = #{title},
+            </if>
+            <if test="content != null and content != '' ">
+                content = #{content},
+            </if>
+            <if test="startTime != null and startTime != '' ">
+                start_time = #{startTime},
+            </if>
+            <if test="days != null and days != '' ">
+                days = #{days},
+            </if>
+            <if test="money != null and money != '' ">
+                money = #{money},
+            </if>
+            <if test="type != null and type != '' ">
+                type = #{type},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+
+    <!--根据id删除-->
+    <delete id="deleteById" >
+        delete from tourist_guild where id=#{id}
+    </delete>
+
+
+</mapper>

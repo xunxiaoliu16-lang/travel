@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mty.travel.mapper.SceneOrderMapper" >
+
+    <resultMap id="BaseResultMap" type="com.mty.travel.entity.SceneOrder">
+        <id column="id" jdbcType="INTEGER" property="id" />
+        <result column="no" jdbcType="VARCHAR" property="no" />
+        <result column="sid" jdbcType="VARCHAR" property="sid" />
+        <result column="uid" jdbcType="VARCHAR" property="uid" />
+        <result column="money" jdbcType="VARCHAR" property="money" />
+        <result column="pay_status" jdbcType="VARCHAR" property="payStatus" />
+        <result column="remark" jdbcType="VARCHAR" property="remark" />
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,
+        no,
+        sid,
+        uid,
+        money,
+        pay_status,
+        remark,
+        create_time
+    </sql>
+
+
+    <!--根据ID查询-->
+    <select id="queryById" resultMap="BaseResultMap" >
+        select
+        <include refid="Base_Column_List" />
+        from scene_order where id=#{id}
+    </select>
+
+
+    <select id="queryAllByLimit" resultType="com.mty.travel.entity.SceneOrder" parameterType="map">
+        select
+        so.id,
+        so.no,
+        so.sid,
+        so.uid,
+        so.money,
+        so.pay_status AS payStatus,
+        so.remark,
+        so.create_time createTime,
+        u.realname uname,
+        s.name sname
+        from scene_order so left join user u on so.uid = u.id left join scene s on so.sid = s.id
+        <where>
+            <if test="id != null and id != '' ">
+                and so.id = #{id}
+            </if>
+            <if test="no != null and no != '' ">
+                and so.no = #{no}
+            </if>
+            <if test="sid != null and sid != '' ">
+                and so.sid = #{sid}
+            </if>
+            <if test="uid != null and uid != '' ">
+                and so.uid = #{uid}
+            </if>
+            <if test="money != null and money != '' ">
+                and so.money = #{money}
+            </if>
+            <if test="remark != null and remark != '' ">
+                and so.remark = #{remark}
+            </if>
+            <if test="createTime != null and createTime != '' ">
+                and so.create_time = #{createTime}
+            </if>
+        </where>
+        order by so.create_time desc
+    </select>
+
+
+    <select id="queryCondition" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from scene_order
+        <where>
+            <if test="id != null and id != '' ">
+                and id = #{id}
+            </if>
+            <if test="no != null and no != '' ">
+                and no = #{no}
+            </if>
+            <if test="sid != null and sid != '' ">
+                and sid = #{sid}
+            </if>
+            <if test="uid != null and uid != '' ">
+                and uid = #{uid}
+            </if>
+            <if test="money != null and money != '' ">
+                and money = #{money}
+            </if>
+            <if test="remark != null and remark != '' ">
+                and remark = #{remark}
+            </if>
+            <if test="createTime != null and createTime != '' ">
+                and create_time = #{createTime}
+            </if>
+        </where>
+        order by create_time desc
+    </select>
+
+
+    <!--添加-->
+    <insert id="insert" parameterType="com.mty.travel.entity.SceneOrder" keyProperty="id" useGeneratedKeys="true">
+        insert into scene_order (
+            no,
+            sid,
+            uid,
+            money,
+            remark,
+            create_time
+        )values(
+            #{no},
+            #{sid},
+            #{uid},
+            #{money},
+            #{remark},
+            #{createTime}
+        )
+    </insert>
+
+
+    <!--修改-->
+    <update id="update" parameterType="com.mty.travel.entity.SceneOrder">
+        update scene_order
+        <set>
+            <if test="no != null and no != '' ">
+                no = #{no},
+            </if>
+            <if test="sid != null and sid != '' ">
+                sid = #{sid},
+            </if>
+            <if test="uid != null and uid != '' ">
+                uid = #{uid},
+            </if>
+            <if test="money != null and money != '' ">
+                money = #{money},
+            </if>
+            <if test="remark != null and remark != '' ">
+                remark = #{remark},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+
+    <!--根据id删除-->
+    <delete id="deleteById" >
+        delete from scene_order where id=#{id}
+    </delete>
+
+
+</mapper>

@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mty.travel.mapper.HotelOrderMapper" >
+
+    <resultMap id="BaseResultMap" type="com.mty.travel.entity.HotelOrder">
+        <id column="id" jdbcType="INTEGER" property="id" />
+        <result column="no" jdbcType="VARCHAR" property="no" />
+        <result column="hid" jdbcType="VARCHAR" property="hid" />
+        <result column="start_time" jdbcType="VARCHAR" property="startTime" />
+        <result column="end_time" jdbcType="VARCHAR" property="endTime" />
+        <result column="pay_status" jdbcType="VARCHAR" property="payStatus" />
+        <result column="num" jdbcType="VARCHAR" property="num" />
+        <result column="uid" jdbcType="VARCHAR" property="uid" />
+        <result column="money" jdbcType="VARCHAR" property="money" />
+        <result column="remark" jdbcType="VARCHAR" property="remark" />
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,
+        no,
+        hid,
+        start_time,
+        end_time,
+        num,
+        uid,
+        money,
+        remark,
+        pay_status,
+        create_time
+    </sql>
+
+
+    <!--根据ID查询-->
+    <select id="queryById" resultMap="BaseResultMap" >
+        select
+        <include refid="Base_Column_List" />
+        from hotel_order where id=#{id}
+    </select>
+
+
+    <select id="queryAllByLimit" resultType="com.mty.travel.entity.HotelOrder" parameterType="map">
+        select
+        ho.id,
+        ho.no,
+        ho.hid,
+        ho.start_time startTime,
+        ho.end_time endTime,
+        ho.pay_status AS payStatus,
+        ho.num,
+        ho.uid,
+        ho.money,
+        ho.remark,
+        ho.create_time createTime,
+        u.realname uname,
+        h.name hname
+        from hotel_order ho left join user u on ho.uid = u.id left join hotel h on ho.hid = h.id
+        <where>
+            <if test="id != null and id != '' ">
+                and ho.id = #{id}
+            </if>
+            <if test="no != null and no != '' ">
+                and ho.no = #{no}
+            </if>
+            <if test="hid != null and hid != '' ">
+                and ho.hid = #{hid}
+            </if>
+            <if test="startTime != null and startTime != '' ">
+                and ho.start_time = #{startTime}
+            </if>
+            <if test="endTime != null and endTime != '' ">
+                and ho.end_time = #{endTime}
+            </if>
+            <if test="num != null and num != '' ">
+                and ho.num = #{num}
+            </if>
+            <if test="uid != null and uid != '' ">
+                and ho.uid = #{uid}
+            </if>
+            <if test="money != null and money != '' ">
+                and ho.money = #{money}
+            </if>
+            <if test="remark != null and remark != '' ">
+                and ho.remark = #{remark}
+            </if>
+            <if test="createTime != null and createTime != '' ">
+                and ho.create_time = #{createTime}
+            </if>
+        </where>
+        order by ho.create_time desc
+    </select>
+
+
+    <select id="queryCondition" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from hotel_order
+        <where>
+            <if test="id != null and id != '' ">
+                and id = #{id}
+            </if>
+            <if test="no != null and no != '' ">
+                and no = #{no}
+            </if>
+            <if test="hid != null and hid != '' ">
+                and hid = #{hid}
+            </if>
+            <if test="startTime != null and startTime != '' ">
+                and start_time = #{startTime}
+            </if>
+            <if test="endTime != null and endTime != '' ">
+                and end_time = #{endTime}
+            </if>
+            <if test="num != null and num != '' ">
+                and num = #{num}
+            </if>
+            <if test="uid != null and uid != '' ">
+                and uid = #{uid}
+            </if>
+            <if test="money != null and money != '' ">
+                and money = #{money}
+            </if>
+            <if test="remark != null and remark != '' ">
+                and remark = #{remark}
+            </if>
+            <if test="createTime != null and createTime != '' ">
+                and create_time = #{createTime}
+            </if>
+        </where>
+        order by create_time desc
+    </select>
+
+
+    <!--添加-->
+    <insert id="insert" parameterType="com.mty.travel.entity.HotelOrder" keyProperty="id" useGeneratedKeys="true">
+        insert into hotel_order (
+            no,
+            hid,
+            start_time,
+            end_time,
+            num,
+            uid,
+            money,
+            remark,
+            create_time
+        )values(
+            #{no},
+            #{hid},
+            #{startTime},
+            #{endTime},
+            #{num},
+            #{uid},
+            #{money},
+            #{remark},
+            #{createTime}
+        )
+    </insert>
+
+
+    <!--修改-->
+    <update id="update" parameterType="com.mty.travel.entity.HotelOrder">
+        update hotel_order
+        <set>
+            <if test="no != null and no != '' ">
+                no = #{no},
+            </if>
+            <if test="hid != null and hid != '' ">
+                hid = #{hid},
+            </if>
+            <if test="startTime != null and startTime != '' ">
+                start_time = #{startTime},
+            </if>
+            <if test="endTime != null and endTime != '' ">
+                end_time = #{endTime},
+            </if>
+            <if test="num != null and num != '' ">
+                num = #{num},
+            </if>
+            <if test="uid != null and uid != '' ">
+                uid = #{uid},
+            </if>
+            <if test="money != null and money != '' ">
+                money = #{money},
+            </if>
+            <if test="remark != null and remark != '' ">
+                remark = #{remark},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <!-- 修改支付状态 -->
+    <update id="updatePayStatus">
+        UPDATE ${name} SET pay_status = #{payStatus} WHERE id = #{id}
+    </update>
+
+    <!--根据id删除-->
+    <delete id="deleteById" >
+        delete from hotel_order where id=#{id}
+    </delete>
+
+
+</mapper>

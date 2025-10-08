@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mty.travel.mapper.RouteOrderMapper" >
+
+    <resultMap id="BaseResultMap" type="com.mty.travel.entity.RouteOrder">
+        <id column="id" jdbcType="INTEGER" property="id" />
+        <result column="no" jdbcType="VARCHAR" property="no" />
+        <result column="rid" jdbcType="VARCHAR" property="rid" />
+        <result column="uid" jdbcType="VARCHAR" property="uid" />
+        <result column="pay_status" jdbcType="VARCHAR" property="payStatus" />
+        <result column="money" jdbcType="VARCHAR" property="money" />
+        <result column="remark" jdbcType="VARCHAR" property="remark" />
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,
+        no,
+        rid,
+        uid,
+        money,
+        pay_status,
+        remark,
+        create_time
+    </sql>
+
+
+    <!--根据ID查询-->
+    <select id="queryById" resultMap="BaseResultMap" >
+        select
+        <include refid="Base_Column_List" />
+        from route_order where id=#{id}
+    </select>
+
+
+    <select id="queryAllByLimit" resultType="com.mty.travel.entity.RouteOrder" parameterType="map">
+        select
+        ro.id,
+        ro.no,
+        ro.rid,
+        ro.uid,
+        ro.money,
+        ro.pay_status AS payStatus,
+        ro.remark,
+        ro.create_time createTime,
+        u.realname uname,
+        tr.origin,
+        tr.pathway,
+        tr.destination
+        from route_order ro left join user u on ro.uid = u.id left join tourist_route tr on ro.rid = tr.id
+        <where>
+            <if test="id != null and id != '' ">
+                and ro.id = #{id}
+            </if>
+            <if test="no != null and no != '' ">
+                and ro.no = #{no}
+            </if>
+            <if test="rid != null and rid != '' ">
+                and ro.rid = #{rid}
+            </if>
+            <if test="uid != null and uid != '' ">
+                and ro.uid = #{uid}
+            </if>
+            <if test="money != null and money != '' ">
+                and ro.money = #{money}
+            </if>
+            <if test="remark != null and remark != '' ">
+                and ro.remark = #{remark}
+            </if>
+            <if test="createTime != null and createTime != '' ">
+                and ro.create_time = #{createTime}
+            </if>
+        </where>
+        order by ro.create_time desc
+    </select>
+
+
+    <select id="queryCondition" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from route_order
+        <where>
+            <if test="id != null and id != '' ">
+                and id = #{id}
+            </if>
+            <if test="no != null and no != '' ">
+                and no = #{no}
+            </if>
+            <if test="rid != null and rid != '' ">
+                and rid = #{rid}
+            </if>
+            <if test="uid != null and uid != '' ">
+                and uid = #{uid}
+            </if>
+            <if test="money != null and money != '' ">
+                and money = #{money}
+            </if>
+            <if test="remark != null and remark != '' ">
+                and remark = #{remark}
+            </if>
+            <if test="createTime != null and createTime != '' ">
+                and create_time = #{createTime}
+            </if>
+        </where>
+        order by create_time desc
+    </select>
+
+
+    <!--添加-->
+    <insert id="insert" parameterType="com.mty.travel.entity.RouteOrder" keyProperty="id" useGeneratedKeys="true">
+        insert into route_order (
+            no,
+            rid,
+            uid,
+            money,
+            remark,
+            create_time
+        )values(
+            #{no},
+            #{rid},
+            #{uid},
+            #{money},
+            #{remark},
+            #{createTime}
+        )
+    </insert>
+
+
+    <!--修改-->
+    <update id="update" parameterType="com.mty.travel.entity.RouteOrder">
+        update route_order
+        <set>
+            <if test="no != null and no != '' ">
+                no = #{no},
+            </if>
+            <if test="rid != null and rid != '' ">
+                rid = #{rid},
+            </if>
+            <if test="uid != null and uid != '' ">
+                uid = #{uid},
+            </if>
+            <if test="money != null and money != '' ">
+                money = #{money},
+            </if>
+            <if test="remark != null and remark != '' ">
+                remark = #{remark},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <!-- 修改支付状态 -->
+    <update id="updatePayStatus">
+        UPDATE hotel_order SET pay_status = #{payStatus} WHERE id = #{id}
+    </update>
+
+
+    <!--根据id删除-->
+    <delete id="deleteById" >
+        delete from route_order where id=#{id}
+    </delete>
+
+
+</mapper>
